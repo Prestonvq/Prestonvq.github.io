@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preston Cusick Portfolio</title>
+<meta name="description" content="Preston Cusick: UX research, product and growth. Case studies from Horizon, a live iPhone app, and Rafa Media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f2ee;--ink:#121315;--mute:#5d6067;--line:#dcd7ce;--card:#fff;--dark:#121315;--on:#f4f2ee;--onm:#a4a7ad;--hot:#ff4f00;--hotT:#c23800;--old:#b9bcc2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Onest,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;font-variant-numeric:tabular-nums}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1.06}
+.stat b,.res b,.chart .big{font-weight:600;letter-spacing:-.035em}
+.skills h3{letter-spacing:-.01em}
+p{margin:0 0 1em}
+ul{margin:0}
+.wrap{width:min(1200px,calc(100% - 2*max(5vw,20px)));margin-inline:auto}
+.view{display:none}
+.view.on{display:block}
+
+/* nav */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px}
+.name{font-weight:600;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.bar nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.bar nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;padding:0 12px;border-radius:999px;font-size:15px;color:var(--mute)}
+.bar nav a:hover,.bar nav a.on{color:var(--ink);background:rgba(18,19,21,.07)}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,88px) 0 clamp(40px,5vw,72px)}
+.who{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);margin-bottom:28px}
+.who i{width:8px;height:8px;border-radius:50%;background:#1d9a5c;box-shadow:0 0 0 4px rgba(29,154,92,.16);flex:none}
+.hero h1{font-size:clamp(56px,9vw,128px);letter-spacing:-.045em;line-height:.94}
+.hrow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:clamp(24px,3vw,40px)}
+.hero .tag{margin:0;font-size:clamp(24px,2.6vw,36px)}
+.hero .lede{margin:0}
+.hero .cta{margin-top:28px}
+.tag{font-size:clamp(24px,2.9vw,40px);font-weight:500;letter-spacing:-.025em;line-height:1.18;max-width:26ch;margin:clamp(20px,2.4vw,32px) 0 0}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:52ch;margin:20px 0 0}
+.lede b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--on);text-decoration:none;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #c9c3b8}
+.btn:hover{opacity:.86}
+.seek{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:44px 0 0}
+.seek li{font-size:14px;padding:7px 14px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* section heads */
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:28px}
+.sh h2{font-size:clamp(30px,3.4vw,44px)}
+.sh p{margin:0;color:var(--mute)}
+
+/* project cards */
+.cards{display:grid;gap:clamp(16px,2vw,24px)}
+.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:30px;overflow:hidden;text-decoration:none;color:inherit;min-height:clamp(520px,48vw,620px)}
+.card .txt{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:36px;position:relative;z-index:1}
+.lab{font-size:14px;margin-bottom:18px;opacity:.72}
+.card h3{font-size:clamp(30px,3.2vw,46px);max-width:15ch}
+.card .sub{margin:18px 0 0;max-width:40ch;opacity:.78}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:22px;border-top:1px solid rgba(127,127,127,.32)}
+.stat b{display:block;font-size:clamp(26px,2.7vw,36px);line-height:1.1;white-space:nowrap}
+.stat span{display:block;font-size:13px;line-height:1.35;margin-top:6px;opacity:.72}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:500;margin-top:26px}
+.more span{transition:transform .2s}
+.card:hover .more span{transform:translateX(4px)}
+.vis{position:relative;min-width:0}
+.c-hz{background:var(--dark);color:var(--on)}
+.c-hz,.c-on{min-height:0}
+.c-hz .txt,.c-on .txt{justify-content:center;gap:32px}
+.c-hz .vis{display:flex;align-items:flex-start;justify-content:center;gap:3%;padding:40px 4% 0;overflow:hidden;background:radial-gradient(60% 65% at 50% 70%,rgba(255,79,0,.30),transparent 72%)}
+.c-hz .vis .shot{width:32%;margin-top:12%}
+.c-hz .vis .shot.mid{width:36%;margin-top:0}
+.c-rf{background:#e2e6ec}
+.c-rf .vis{padding:clamp(28px,4vw,48px) 0 clamp(28px,4vw,48px) clamp(20px,3vw,40px);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.win{border-radius:14px;overflow:hidden;background:#0c0f17;box-shadow:0 0 0 1px rgba(18,19,21,.08),0 24px 48px -28px rgba(18,19,21,.35)}
+.win .wbar{height:26px;display:flex;gap:6px;align-items:center;padding:0 12px;background:#1b1e27}
+.win .wbar i{width:9px;height:9px;border-radius:50%;background:#3a3e49}
+.win img{width:100%;height:auto}
+.c-rf .win{width:114%}
+.c-rf .chart{position:relative;z-index:2;margin:-110px 0 0;max-width:380px;padding:22px 24px}
+.c-rf .chart .big{font-size:clamp(34px,3.6vw,48px);margin:8px 0 18px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-bottom:clamp(16px,2vw,24px)}
+.gal figure{margin:0}
+.gal figure.wide{grid-column:1/-1}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.chart{background:var(--card);border-radius:22px;padding:clamp(22px,2.6vw,32px);width:100%;max-width:540px;box-shadow:0 0 0 1px rgba(18,19,21,.06),0 20px 40px -24px rgba(18,19,21,.25)}
+.chart h4{font-size:15px;font-weight:500;letter-spacing:-.01em;color:var(--mute)}
+.chart .big{font-size:clamp(40px,5vw,64px);line-height:1;margin:10px 0 24px}
+.chart .big small{font-size:.32em;font-weight:500;letter-spacing:0;color:var(--mute);margin-left:8px}
+.c-on{background:#0d2a2c;color:var(--on)}
+.c-on .vis{display:flex;align-items:flex-start;justify-content:center;gap:3%;padding:40px 4% 0;overflow:hidden;background:radial-gradient(60% 65% at 50% 70%,rgba(22,170,160,.38),transparent 72%)}
+.c-on .vis .shot{width:32%;margin-top:12%}
+.c-on .vis .shot.mid{width:36%;margin-top:0}
+.c-on .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c-on .cnote{font-size:13px;opacity:.6;margin:16px 0 0}
+
+/* screens */
+.shot img{width:100%;height:auto;aspect-ratio:1206/2622;object-fit:cover;border-radius:13cqw/6cqw;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 44px -24px rgba(0,0,0,.45)}
+.shot{container-type:inline-size}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px);padding-block:clamp(80px,10vw,136px)}
+.about h2{font-size:clamp(30px,3.4vw,44px)}
+.about .body>p{font-size:clamp(18px,1.6vw,21px);max-width:52ch}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.skills h3{font-size:16px;letter-spacing:-.01em;margin-bottom:12px}
+.skills ul{list-style:none;padding:0;font-size:15px;color:var(--mute);display:grid;gap:6px}
+
+/* footer */
+.foot{background:var(--dark);color:var(--on);padding:clamp(80px,10vw,140px) 0 36px}
+.foot h2{font-size:clamp(44px,7vw,96px);max-width:12ch}
+.foot .cta{margin-top:40px}
+.foot .btn{background:var(--on);color:var(--ink)}
+.foot .small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(64px,8vw,112px);padding-top:24px;border-top:1px solid #2c2e32;font-size:14px;color:var(--onm)}
+
+/* case studies */
+.ch{padding:clamp(36px,5vw,64px) 0 clamp(36px,5vw,56px)}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--mute);font-size:15px;margin-bottom:clamp(32px,4vw,48px)}
+.back:hover{color:var(--ink)}
+.ch .lab{color:var(--mute);opacity:1}
+.ch h1{font-size:clamp(38px,5.4vw,72px);max-width:17ch}
+.ch .lede{max-width:58ch}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:clamp(40px,5vw,56px) 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--mute);margin-bottom:6px}
+.facts dd{margin:0;font-size:15px;line-height:1.5}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-bottom:clamp(16px,2vw,24px)}
+.res div{background:var(--card);border-radius:22px;padding:clamp(20px,2.4vw,28px);box-shadow:inset 0 0 0 1px var(--line)}
+.res b{display:block;font-size:clamp(32px,3.8vw,50px);line-height:1.05;white-space:nowrap}
+.res span{display:block;font-size:14px;color:var(--mute);line-height:1.4;margin-top:8px}
+.band{background:var(--dark);color:var(--on);border-radius:30px;padding:clamp(28px,4.4vw,64px);overflow:hidden}
+.band h2{font-size:clamp(26px,2.8vw,36px)}
+.band .note{color:var(--onm);max-width:60ch;margin:14px 0 0}
+.blk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,5vw,80px);padding-block:clamp(48px,6vw,80px);border-bottom:1px solid var(--line)}
+.blk:last-of-type{border-bottom:0}
+.blk>h2{font-size:clamp(26px,2.6vw,34px);align-self:start;position:sticky;top:88px}
+.body{min-width:0}
+.body>p,.body>ul{max-width:64ch}
+.body ul{padding-left:1.15em}
+.body li{margin-bottom:8px}
+.body li::marker{color:var(--hot)}
+.three{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.three .col{padding:clamp(24px,2.4vw,32px)}
+.three ul{padding-left:1.1em}
+.three li{margin-bottom:10px}
+.three li::marker{color:var(--hot)}
+.col{background:var(--card);border-radius:22px;padding:24px;box-shadow:inset 0 0 0 1px var(--line)}
+.col h3{font-size:22px;margin-bottom:14px}
+.col ul{font-size:15px;line-height:1.5;padding-left:1.1em}
+.fig{background:var(--card);border-radius:22px;padding:clamp(20px,2.6vw,32px);margin-top:28px;box-shadow:inset 0 0 0 1px var(--line)}
+.fig h3{font-size:18px;letter-spacing:-.015em}
+.fig small{display:block;font-size:14px;color:var(--mute);margin:6px 0 20px;line-height:1.45}
+.note{font-size:15px;color:var(--mute)}
+.dec{display:grid;gap:14px}
+.dec div{background:var(--card);border-radius:18px;padding:20px 22px;box-shadow:inset 0 0 0 1px var(--line)}
+.dec h3{font-size:18px;letter-spacing:-.015em;margin-bottom:6px}
+.dec p{margin:0;font-size:15px;color:var(--mute)}
+.nextc{display:flex;justify-content:space-between;align-items:center;gap:24px;text-decoration:none;background:var(--dark);color:var(--on);border-radius:30px;padding:clamp(28px,4vw,56px);margin:clamp(24px,3vw,40px) 0 clamp(64px,8vw,112px)}
+.nextc small{display:block;font-size:14px;color:var(--onm);margin-bottom:8px}
+.nextc b{font-size:clamp(26px,3.2vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.08}
+.nextc .arrow{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--hot);color:var(--ink);font-size:26px;transition:transform .2s}
+.nextc:hover .arrow{transform:translateX(4px)}
+
+/* tour */
+.tour{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:32px}
+.tlist{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.tlist button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:16px 20px;border-radius:16px;color:var(--onm)}
+.tlist button b{display:block;font-size:clamp(19px,1.8vw,24px);font-weight:500;letter-spacing:-.02em}
+.tlist button span{display:block;font-size:15px;line-height:1.45;margin-top:6px;max-height:0;overflow:hidden;opacity:0}
+.tlist button:hover{color:var(--on)}
+.tlist button[aria-pressed=true]{background:#1f2124;color:var(--on)}
+.tlist button[aria-pressed=true] span{max-height:6em;opacity:1;color:var(--onm)}
+.stage{position:relative;display:grid;place-items:center;min-height:clamp(440px,46vw,640px)}
+.stage::before{content:"";position:absolute;inset:auto 5% -20% 5%;height:60%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,79,0,.26),transparent);pointer-events:none}
+.stage .shot{width:min(290px,58%);position:relative;z-index:1}
+.stage .side{position:absolute;width:min(210px,40%);opacity:.3;top:50%;z-index:0}
+.stage .side.l{left:-6%;transform:translateY(-46%)}
+.stage .side.r{right:-6%;transform:translateY(-54%)}
+.tcount{position:absolute;left:0;bottom:0;font-size:13px;color:var(--onm);z-index:2}
+
+/* route */
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
+.stop{background:#1f2124;border-radius:20px;padding:22px}
+.stop b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--hot);color:var(--ink);font-weight:600;font-size:15px}
+.stop h3{margin:16px 0 6px;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.stop p{font-size:14px;color:var(--onm);margin:0;line-height:1.45}
+.quote{font-size:clamp(22px,2.6vw,32px);line-height:1.25;letter-spacing:-.025em;font-weight:500;margin:clamp(32px,4vw,48px) 0 0;max-width:34ch}
+
+/* charts */
+.dots{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:4px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--ink)}
+.dots i.l{background:transparent;box-shadow:inset 0 0 0 2px var(--hot)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:16px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--old);margin-right:6px;vertical-align:-1px}
+.key i.h{background:var(--hot)}
+.key i.w{background:var(--ink);border-radius:50%}
+.key i.l{background:transparent;box-shadow:inset 0 0 0 2px var(--hot);border-radius:50%}
+.pairs{display:grid;gap:16px}
+.pairs label{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:6px}
+.pairs label span{white-space:nowrap;font-weight:600}
+.track{height:10px;background:#eeece8;border-radius:5px;position:relative;overflow:hidden}
+.track+.track{margin-top:4px}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--old)}
+.track i.a{background:var(--hot)}
+.price{display:grid;gap:14px}
+.prow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.prow b{font-weight:600}
+.ptrack{position:relative;height:22px;border-bottom:1px solid var(--line)}
+.ptrack .old{position:absolute;top:0;bottom:0;background:#eeece8}
+.ptrack .dot{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--hot)}
+.ptrack .rng{position:absolute;top:9px;height:4px;background:var(--hot);border-radius:2px}
+.paxis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-left:calc(10em + 12px)}
+
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.card[href]:hover{transform:translateY(-4px)}}
+@media(max-width:980px){.res,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+.hrow{grid-template-columns:minmax(0,1fr)}
+.card,.c-on{grid-template-columns:minmax(0,1fr);min-height:0}
+.c-hz .vis{order:-1;min-height:0;padding-top:40px;max-height:440px;overflow:hidden}
+.c-rf .vis{order:-1}
+.c-on .vis{order:-1;min-height:0;padding-top:40px;max-height:440px;overflow:hidden}
+.about,.blk{grid-template-columns:minmax(0,1fr)}
+.blk>h2{position:static}
+.three{grid-template-columns:minmax(0,1fr)}
+.tour{grid-template-columns:minmax(0,1fr)}
+.tour .stage{order:-1;min-height:0;padding-bottom:28px}
+.tlist{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;gap:6px;padding-bottom:4px}
+.tlist button{padding:10px 16px;background:#1f2124;border-radius:999px}
+.tlist button b{font-size:15px}
+.tlist button span{display:none}
+.tlist button[aria-pressed=true]{background:var(--on);color:var(--ink)}
+.stage .side{display:none}
+.skills{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+.gal{grid-template-columns:minmax(0,1fr)}
+.c-rf .chart{margin-top:-60px}
+.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stats .stat:nth-child(3){grid-column:1/-1}
+.res,.facts,.route{grid-template-columns:minmax(0,1fr)}
+.res b{font-size:36px}
+.bar nav a{padding:6px 9px;font-size:14px}
+.bar nav a.hide{display:none}
+.dots{gap:2px}
+.prow{grid-template-columns:minmax(0,1fr);gap:4px}
+.paxis{margin-left:0}
+.nextc .arrow{width:52px;height:52px}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="name" href="#home">Preston Cusick</a>
+  <nav aria-label="Main">
+    <a href="#home" data-v="home">Work</a>
+    <a href="#horizon" data-v="horizon">Horizon</a>
+    <a href="#driverdb" data-v="driverdb">Rafa Media</a>
+    <a class="hide" href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="view" id="v-home">
+  <div class="wrap hero">
+    <h1>Preston Cusick</h1>
+    <div class="hrow">
+      <p class="tag">I find out why people use a product, then help build and grow it.</p>
+      <div>
+        <p class="lede">I'm a UT Austin Informatics student focused on UX research. I <b>co-founded Horizon</b>, a live iPhone app, and <b>cut mobile dead clicks 41%</b> as a research and growth intern at Rafa Media. I'm open to full-time roles in UX research, product and growth, analytics or tech sales in San Francisco from mid-2027.</p>
+        <div class="cta">
+          <a class="btn" href="#work">See my work <span aria-hidden="true">↓</span></a>
+          <a class="btn ghost" href="mailto:pvalor415@gmail.com">Email me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="work">
+    <div class="sh"><h2>Selected work</h2><p>Three roles, each with results I can show.</p></div>
+    <div class="cards">
+      <a class="card c-hz" href="#horizon">
+        <div class="txt">
+          <div>
+            <p class="lab">Horizon · Co-founder · 2025 to now</p>
+            <h3>Building, designing and marketing a live iPhone app</h3>
+            <p class="sub">An app that tracks upcoming movies, TV, music and games. I ship app changes with AI coding tools, simplify the design and run our marketing.</p>
+          </div>
+          <div>
+            <div class="stats">
+              <div class="stat"><b>800</b><span>user accounts since the August launch</span></div>
+              <div class="stat"><b>10+</b><span>app updates shipped</span></div>
+              <div class="stat"><b>94%</b><span>of new followers came from TikTok</span></div>
+            </div>
+            <span class="more">Read the case study <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+        <div class="vis" id="hzArt"></div>
+      </a>
+
+      <a class="card c-rf" href="#driverdb">
+        <div class="txt">
+          <div>
+            <p class="lab">Rafa Media · Product Research and Growth Intern · Summer 2026</p>
+            <h3>Finding what was broken on mobile, fixing it and measuring it</h3>
+            <p class="sub">DriverDB is a database of 170,000+ racing drivers. I audited it on a phone, wrote the fixes myself, measured the result, and ran pricing research for a paid tier.</p>
+          </div>
+          <div>
+            <div class="stats">
+              <div class="stat"><b>−41%</b><span>mobile dead clicks</span></div>
+              <div class="stat"><b>−64%</b><span>mobile rage clicks</span></div>
+              <div class="stat"><b>155</b><span>survey responses for pricing</span></div>
+            </div>
+            <span class="more">Read the case study <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+        <div class="vis">
+          <div class="win"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/ddb-profile.jpg" alt="A DriverDB driver profile with rating, ranking and career statistics" width="1600" height="905" loading="lazy"></div>
+          <div class="chart">
+            <h4>Mobile sessions with a dead click</h4>
+            <div class="big">8.9% → 5.2%<small>after my fixes</small></div>
+            <div class="pairs" id="pairsHome"></div>
+          </div>
+        </div>
+      </a>
+
+      <div class="card c-on">
+        <div class="txt">
+          <div>
+            <p class="lab">ONDA · UX/UI Intern · Summer 2025</p>
+            <h3>Usability testing a surf forecast app</h3>
+            <p class="sub">I led user research and usability testing with 8 surfers for ONDA's AI-powered surf forecasting app. What we learned shaped its onboarding and its Crew feature, and I worked with the founder to design and launch the app.</p>
+          </div>
+          <div>
+            <div class="stats">
+              <div class="stat"><b>8</b><span>surfers tested</span></div>
+              <div class="stat"><b>2</b><span>features shaped: onboarding and Crew</span></div>
+            </div>
+            <p class="cnote">Screens from the live ONDA app, December 2026.</p>
+          </div>
+        </div>
+        <div class="vis" id="onArt"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap about" id="about">
+    <h2>About</h2>
+    <div class="body">
+      <p>I'm graduating from UT Austin in May 2027 with a degree in Informatics, focused on UX design and research. What I enjoy most is the whole loop: finding where a product lets people down, getting the fix shipped, and checking the numbers afterwards. I'm especially drawn to sports tech.</p>
+      <div class="skills">
+        <div><h3>Research</h3><ul><li>Usability testing</li><li>User interviews</li><li>Surveys</li><li>Mobile UX audits</li><li>Competitor benchmarks</li></ul></div>
+        <div><h3>Data</h3><ul><li>Python</li><li>Microsoft Clarity</li><li>Google Analytics 4</li><li>Before-and-after measurement</li></ul></div>
+        <div><h3>Design and build</h3><ul><li>Figma</li><li>AI coding tools</li><li>SwiftUI and Supabase</li><li>React and Next.js</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-horizon">
+  <div class="wrap ch">
+    <a class="back" href="#home">← All work</a>
+    <p class="lab">Case study · Horizon</p>
+    <h1>Building, designing and marketing a live iPhone app</h1>
+    <p class="lede">Horizon puts upcoming movies, TV, music and games on one watchlist and tells you the day each one comes out. My brother and I started it in 2025, and it has been on the App Store since August.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Co-founder. I work on product and UX, ship changes to the app, and run our marketing.</dd></div>
+      <div><dt>Timeline</dt><dd>2025 to now. Live since August 2026.</dd></div>
+      <div><dt>Team</dt><dd>Two founders, building by directing AI coding tools.</dd></div>
+      <div><dt>Tools</dt><dd>Claude Code, SwiftUI, Supabase, TestFlight, TikTok, Instagram</dd></div>
+    </dl>
+  </div>
+  <div class="wrap">
+    <div class="res">
+      <div><b>800</b><span>user accounts</span></div>
+      <div><b>10+</b><span>updates since launch</span></div>
+      <div><b>251K</b><span>views in three weeks</span></div>
+      <div><b>94%</b><span>of new followers from TikTok</span></div>
+    </div>
+    <div class="band">
+      <h2>The app</h2>
+      <p class="note">Tap a screen to see it. Screens from the current app, December 2026.</p>
+      <div class="tour"><ul class="tlist" id="tlist"></ul><div class="stage" id="stage" aria-live="polite"></div></div>
+    </div>
+
+    <div class="blk">
+      <h2>What I do</h2>
+      <div class="body">
+        <p>There are two of us, so I work across the whole product: what we build, how it feels to use, and how people find it.</p>
+      </div>
+      <div class="three">
+        <div class="col"><h3>Build</h3><ul>
+          <li>Ship changes to the app myself by directing AI coding tools, then test each build before it goes out.</li>
+          <li>Recent work: Swipes, the filter sheets, title pages and Home Screen widgets.</li>
+          <li>Ran an audit before our next App Store release that fixed sign-in, subscription and privacy issues.</li>
+        </ul></div>
+        <div class="col"><h3>Design</h3><ul>
+          <li>Simplified the app by removing four features: Notebook, Live sessions, the timeline and Now Playing.</li>
+          <li>Replaced them with one clear progress line on episodes and songs, like "3 of 8 watched", with a one-tap check.</li>
+          <li>Keep our strategy book and deck current, so product decisions are written down.</li>
+        </ul></div>
+        <div class="col"><h3>Market</h3><ul>
+          <li>Run our content system: scheduled AI agents find release news, draft posts from our playbook and render them.</li>
+          <li>Nothing posts until one of us approves it in our dashboard.</li>
+          <li>Made the social post templates, and reviewed every post across three platforms.</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h2>A growth question I answered with data</h2>
+      <div class="body">
+        <p>We posted the same videos on TikTok and Instagram and didn't know which one was worth our limited time. I compared 62 posts that went out on both. TikTok got more views on 60 of them, at a median of 78 times Instagram's.</p>
+        <p>After we put TikTok first, our posts drew 251K views in three weeks, and TikTok brought in 94% of new followers.</p>
+        <div class="fig">
+          <h3>TikTok won 60 of 62 posts</h3>
+          <small>Each dot is one post published to both channels.</small>
+          <div class="dots" id="dots" role="img" aria-label="62 dots: 60 filled for posts where TikTok got more views, 2 outlined for Instagram"></div>
+          <div class="key"><span><i class="w"></i>TikTok got more views</span><span><i class="l"></i>Instagram got more views</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h2>What I'm working on now</h2>
+      <div class="body"><p>Horizon is still in progress. Views and followers show reach, not whether people install and keep using the app, so the question I'm working toward is which posts bring in signups.</p></div>
+    </div>
+
+    <a class="nextc" href="#driverdb"><span><small>Next case study</small><b>Rafa Media: mobile fixes and pricing research</b></span><span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="view" id="v-driverdb">
+  <div class="wrap ch">
+    <a class="back" href="#home">← All work</a>
+    <p class="lab">Case study · Rafa Media</p>
+    <h1>Research I shipped, measured and priced</h1>
+    <p class="lede">DriverDB is a database of 170,000+ racing drivers, relaunched in June 2026. As the team's only researcher, I found what was broken on mobile, fixed it myself and measured the result, then ran the pricing research for a paid tier.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Product Research and Growth Intern, and the only researcher on the team.</dd></div>
+      <div><dt>Timeline</dt><dd>May 26 to August 19, 2026, remote</dd></div>
+      <div><dt>Company</dt><dd>Rafa Media, which runs DriverDB</dd></div>
+      <div><dt>Methods and tools</dt><dd>Mobile audit, Microsoft Clarity, Python, GA4, React and Next.js, survey, interviews, competitor benchmark</dd></div>
+    </dl>
+  </div>
+  <div class="wrap">
+    <div class="res">
+      <div><b>−41%</b><span>mobile dead clicks, 8.9% to 5.2% of sessions</span></div>
+      <div><b>−64%</b><span>mobile rage clicks</span></div>
+      <div><b>38 → 4</b><span>mobile script errors</span></div>
+      <div><b>155</b><span>survey responses for pricing</span></div>
+    </div>
+    <div class="gal">
+      <figure class="wide"><div class="win"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/ddb-profile.jpg" alt="A DriverDB driver profile with the DriverDB rating, global ranking and career statistics" width="1600" height="905" loading="lazy"></div><figcaption>A driver profile, the most-visited page type. Its mobile dead-click rate halved after my fixes.</figcaption></figure>
+      <figure><div class="win"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/ddb-week.jpg" alt="DriverDB's This week section with rating movers and latest news" width="1600" height="900" loading="lazy"></div><figcaption>Rating movers and news</figcaption></figure>
+      <figure><div class="win"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/ddb-rank.jpg" alt="DriverDB's global driver rankings and championship standings" width="1600" height="934" loading="lazy"></div><figcaption>Rankings and standings. Desktop screenshots, December 2026.</figcaption></figure>
+    </div>
+    <div class="band">
+      <h2>One finding, carried from audit to result</h2>
+      <div class="route">
+        <div class="stop"><b>1</b><h3>Found</h3><p>Audited 8 page types on a phone and logged 41 issues.</p></div>
+        <div class="stop"><b>2</b><h3>Evidenced</h3><p>Pulled 7,057 sessions from Clarity with my own Python script.</p></div>
+        <div class="stop"><b>3</b><h3>Shipped</h3><p>Wrote the fixes myself across 5 merged pull requests.</p></div>
+        <div class="stop"><b>4</b><h3>Measured</h3><p>Ran the same pull after release and reported it to leadership.</p></div>
+      </div>
+      <p class="quote">The audit, the analytics, the code and the impact report are usually four people. Doing all four meant the numbers would show it if my fix didn't work.</p>
+    </div>
+
+    <div class="blk">
+      <h2>The problem</h2>
+      <div class="body">
+        <p>About 70% of DriverDB's traffic is on phones, but phone visitors were only about half as engaged as desktop ones.</p>
+        <p>On a 390px phone screen, five page types showed tables 1,150 to 1,256px wide, so the key column was always off screen. Info tips that explained the driver rating only opened on mouse hover, so nobody on a phone could read them.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h2>What I did</h2>
+      <div class="body"><ul>
+        <li>Audited 8 page types on mobile and started a research backlog that grew to 60 rated, sourced findings.</li>
+        <li>Wrote a Python client for the Clarity export API, so every before-and-after pull was repeatable.</li>
+        <li>Shipped fixes in 5 merged pull requests: tap-friendly rating explainers, tips that open on tap, aligned table columns, and an end to iPhone zooming on filter boxes.</li>
+      </ul></div>
+    </div>
+
+    <div class="blk">
+      <h2>Results</h2>
+      <div class="body">
+        <p>I compared three days before the fixes (June 28 to 30) with three days after (July 11 to 13). Dead clicks fell most on the pages the fixes touched, and driver profiles, the most-visited pages, were cut in half.</p>
+        <div class="fig">
+          <h3>Dead-click rate by page, before and after</h3>
+          <small>Share of sessions with at least one tap that did nothing. Microsoft Clarity.</small>
+          <div class="pairs" id="pairs"></div>
+          <div class="key"><span><i></i>Before</span><span><i class="h"></i>After</span></div>
+        </div>
+        <p class="note" style="margin-top:20px">Each window was a three-day sample, so I can't fully separate the fixes from normal traffic shifts. The drop sat on exactly the pages and taps the fixes touched.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h2>Key decisions</h2>
+      <div class="body dec">
+        <div><h3>Check on a real phone before calling something broken</h3><p>One snapshot made the head-to-head tool look broken. On a device it worked, so I lowered it from top severity before it reached the team rather than send an inflated report.</p></div>
+        <div><h3>Compare rates, not raw counts</h3><p>Analytics went cookieless mid-summer, so session totals weren't comparable across periods. Rates stayed valid.</p></div>
+        <div><h3>No cold "would you pay $X?"</h3><p>For the pricing work, interviews asked what drivers already spend on things like media kits, instead of asking for a price out of thin air.</p></div>
+      </div>
+    </div>
+
+    <div class="blk" id="pricing">
+      <h2>Pricing research for a paid tier</h2>
+      <div class="body">
+        <p>DriverDB was planning paid profiles for drivers, and the team assumed people would pay $5 to $15 a month. Nobody had evidence yet.</p>
+        <ul>
+          <li>Wrote the research plan and built a survey with separate paths for drivers and fans. It reached 155 responses.</li>
+          <li>Ran 5 moderated interviews and benchmarked 5 paid products, with a verdict on 31 features.</li>
+          <li>Tested the unreleased driver dashboard before launch. 14 of my findings were accepted, and one led to a feature being cut from the first version.</li>
+        </ul>
+        <p><b>What changed:</b> the single $5 to $15 guess became two ranges, and two planned free-or-paid feature calls were reversed. Drivers mostly wanted a profile worth showing sponsors, and all five products kept core data free, which backed keeping the driver rating free.</p>
+        <div class="fig">
+          <h3>What comparable products charge per month</h3>
+          <small>Prices seen on each site, August 2026. Shaded: the team's earlier $5 to $15 assumption.</small>
+          <div class="price" id="price"></div>
+          <p class="note" style="margin:16px 0 0">Two price ranges, not one: about $8 to $16 for fans, and $20 to $40 for products tied to someone's professional identity.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk" id="geo">
+      <h2>Also: why AI assistants couldn't see the site</h2>
+      <div class="body"><p>I ran a search audit of the relaunched site on my own initiative. It scored 57 out of 100: the site map was empty, and a firewall rule was blocking ChatGPT's, Claude's and Perplexity's crawlers. I wrote structured data for 8 page types, and the database owner credited it with fixing the wrong images Google showed in search results.</p></div>
+    </div>
+
+    <a class="nextc" href="#horizon"><span><small>Next case study</small><b>Horizon: building, designing and marketing a live iPhone app</b></span><span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="contact"><div class="wrap">
+  <h2>Let's talk.</h2>
+  <p class="lede" style="color:var(--onm)">I'm looking for UX research, product and growth, analyst and tech sales roles in San Francisco, starting mid-2027.</p>
+  <div class="cta"><a class="btn" href="mailto:pvalor415@gmail.com">pvalor415@gmail.com</a></div>
+  <div class="small"><span>Preston Cusick</span><span>UT Austin Informatics, class of 2027</span></div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const shots=[["horizon","Home","What's out now, and where you left off in each show."],["calendar","Release calendar","Every release date in one month view, plus your upcoming flights."],["discover","Discover","Picks for you, Swipes and what's trending."],["swipes","Swipes","Pass or add, one card at a time, alone or with friends."]];
+const ph=(f,a,c='')=>`<div class="shot${c}"><img src="img/${f}.jpg" alt="${a}" width="540" height="1174" loading="lazy"></div>`;
+$('hzArt').innerHTML=[["discover","Horizon discover screen",""],["horizon","Horizon home screen"," mid"],["swipes","Horizon swipes screen",""]].map(([f,a,c])=>ph(f,a,c)).join('');
+$('onArt').innerHTML=[["onda-spots","ONDA surf spots list",""],["onda-home","ONDA home screen with live surf streams"," mid"],["onda-stream","ONDA screen that pays surfers to stream video",""]].map(([f,a,c])=>ph(f,a,c)).join('');
+const tl=$('tlist'),st=$('stage');let cur=0;
+const pic=(i,c)=>`<div class="shot${c}"><img src="img/${shots[i][0]}.jpg" alt="${c?'':'Horizon '+shots[i][1]+' screen'}" width="540" height="1174"></div>`;
+const draw=()=>{const n=shots.length;st.innerHTML=pic((cur+n-1)%n,' side l')+pic(cur,'')+pic((cur+1)%n,' side r')+`<span class="tcount">${cur+1} of ${n}</span>`;tl.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',i===cur))};
+tl.innerHTML=shots.map(([f,t,c],i)=>`<li><button type="button" data-i="${i}"><b>${t}</b><span>${c}</span></button></li>`).join('');
+tl.addEventListener('click',e=>{const x=e.target.closest('button');if(x){cur=+x.dataset.i;draw()}});
+draw();
+const d=[];for(let n=0;n<62;n++)d.push(`<i${n>=60?' class="l"':''}></i>`);
+$('dots').innerHTML=d.join('');
+const pairs=[["Mobile, all pages",8.9,5.2],["Driver profiles",12.1,6.0],["Drivers list",11.9,6.6],["Championships",4.2,3.6],["Homepage",3.6,2.6]];
+const pm=14;
+const pr=l=>l.map(([n,b,a])=>`<div><label>${n}<span>${b.toFixed(1)}% → ${a.toFixed(1)}%</span></label><div class="track"><i style="width:${b/pm*100}%"></i></div><div class="track"><i class="a" style="width:${a/pm*100}%"></i></div></div>`).join('');
+$('pairs').innerHTML=pr(pairs);
+$('pairsHome').innerHTML=pr(pairs.slice(1,3))+'<div class="key"><span><i></i>Before</span><span><i class="h"></i>After</span></div>';
+const px=v=>v/40*100;
+const price=[["Stathead",[9,16]],["Elite Prospects Plus",[9.99]],["IMDb Pro",[19.99]],["Elite Prospects Premium",[20]],["DataGolf",[20,30]],["Escharts PRO",[29.99]]];
+$('price').innerHTML=price.map(([n,v])=>`<div class="prow"><span>${n} <b>$${v.map(x=>Number.isInteger(x)?x:x.toFixed(2)).join(' to $')}</b></span><div class="ptrack"><i class="old" style="left:${px(5)}%;width:${px(10)}%"></i>${v.length>1?`<i class="rng" style="left:${px(v[0])}%;width:${px(v[1]-v[0])}%"></i>`:''}${v.map(x=>`<i class="dot" style="left:${px(x)}%"></i>`).join('')}</div></div>`).join('')+'<div class="paxis"><span>$0</span><span>$10</span><span>$20</span><span>$30</span><span>$40</span></div>';
+const views=["home","horizon","driverdb"];
+const go=v=>{views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('.bar nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v))};
+const show=()=>{const h=location.hash.slice(1);
+  if(h==="contact"){if(!document.querySelector('.view.on'))go("home");$('contact').scrollIntoView();return}
+  if(h==="work"||h==="about"){go("home");$(h).scrollIntoView();return}
+  if(h==="driverdbplus"||h==="pricing"){go("driverdb");$('pricing').scrollIntoView();return}
+  if(h==="geo"){go("driverdb");$('geo').scrollIntoView();return}
+  go(views.includes(h)?h:"home");window.scrollTo(0,0)};
+window.addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
